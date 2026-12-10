@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block API routes
+Disallow: /api/
+
+Sitemap: https://ecomdigitalstudio.com/sitemap-index.xml

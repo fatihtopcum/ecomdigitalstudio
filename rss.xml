@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ecom Digital Studio</title>
+    <description>Ecom Digital Studio builds Shopify apps and grows e-commerce brands with SEO, GEO (AI search), performance ads and global e-commerce consulting.</description>
+    <link>https://ecomdigitalstudio.com</link>
+    <atom:link href="https://ecomdigitalstudio.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <lastBuildDate>Thu, 10 Dec 2026 09:20:15 GMT</lastBuildDate>
+    <item>
+      <title>What is GEO? Getting your store recommended by AI assistants</title>
+      <link>https://ecomdigitalstudio.com/blog/what-is-geo/</link>
+      <guid>https://ecomdigitalstudio.com/blog/what-is-geo/</guid>
+      <description>Generative engine optimization explained for e-commerce: how ChatGPT, Perplexity and Google AI Overviews choose which stores to recommend.</description>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <author>Fatih Topçu</author>
+      <category>GEO</category>
+        <category>AI search</category>
+        <category>SEO</category>
+    </item>
+    <item>
+      <title>Selling globally with Shopify: a checklist for your first new market</title>
+      <link>https://ecomdigitalstudio.com/blog/selling-globally-with-shopify/</link>
+      <guid>https://ecomdigitalstudio.com/blog/selling-globally-with-shopify/</guid>
+      <description>Markets, currencies, payments, duties, shipping and international SEO: what to set up before you launch your Shopify store in a new country.</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+      <author>Fatih Topçu</author>
+      <category>Shopify</category>
+        <category>Cross-border</category>
+        <category>International SEO</category>
+    </item>
+    <item>
+      <title>How to choose Shopify apps without slowing your store down</title>
+      <link>https://ecomdigitalstudio.com/blog/choosing-shopify-apps/</link>
+      <guid>https://ecomdigitalstudio.com/blog/choosing-shopify-apps/</guid>
+      <description>Every app adds code, cost and risk. Five questions to ask before you install a Shopify app, from a team that builds them.</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <author>Fatih Topçu</author>
+      <category>Shopify</category>
+        <category>Apps</category>
+        <category>Performance</category>
+    </item>
+  </channel>
+</rss>

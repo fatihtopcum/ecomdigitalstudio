@@ -1,0 +1,31 @@
+# Ecom Digital Studio
+
+> Ecom Digital Studio builds Shopify apps and grows e-commerce brands with SEO, GEO (AI search), performance ads and global e-commerce consulting.
+
+## Pages
+
+- [Home](https://ecomdigitalstudio.com/): Ecom Digital Studio builds Shopify apps, ranks stores in Google and AI search, runs performance ads and helps brands sell across borders — strategy and code from one team.
+- [About](https://ecomdigitalstudio.com/about/): About Ecom Digital Studio: a Shopify app, SEO, GEO, ads and global e-commerce studio founded by Fatih Topçu.
+- [Apps & Work](https://ecomdigitalstudio.com/projects/): Shopify apps and e-commerce growth projects by Ecom Digital Studio: apps, GEO (AI search) SEO and global e-commerce consulting.
+- [Blog](https://ecomdigitalstudio.com/blog/): Notes on Shopify, SEO, GEO (AI search), paid ads and global e-commerce, by Ecom Digital Studio.
+- [Contact](https://ecomdigitalstudio.com/contact/): Contact Ecom Digital Studio about Shopify apps, SEO, GEO, ads or global e-commerce consulting.
+
+## Projects
+
+- [Shopify App 01](https://ecomdigitalstudio.com/projects/shopify-app-1/): One of our Shopify apps. The name, features and App Store link are coming soon.
+- [Shopify App 02](https://ecomdigitalstudio.com/projects/shopify-app-2/): One of our Shopify apps. The name, features and App Store link are coming soon.
+- [Shopify App 03](https://ecomdigitalstudio.com/projects/shopify-app-3/): One of our Shopify apps. The name, features and App Store link are coming soon.
+- [Shopify App 04](https://ecomdigitalstudio.com/projects/shopify-app-4/): One of our Shopify apps. The name, features and App Store link are coming soon.
+- [GEO: AI search visibility](https://ecomdigitalstudio.com/projects/geo-ai-search-visibility/): Making an e-commerce brand visible and cited in ChatGPT, Perplexity, Gemini and Google AI Overviews.
+- [Global e-commerce consulting](https://ecomdigitalstudio.com/projects/global-ecommerce-consulting/): Taking brands into new markets: platform, pricing, payments, logistics, international SEO and launch.
+
+## Blog
+
+- [What is GEO? Getting your store recommended by AI assistants](https://ecomdigitalstudio.com/blog/what-is-geo/): Generative engine optimization explained for e-commerce: how ChatGPT, Perplexity and Google AI Overviews choose which stores to recommend.
+- [Selling globally with Shopify: a checklist for your first new market](https://ecomdigitalstudio.com/blog/selling-globally-with-shopify/): Markets, currencies, payments, duties, shipping and international SEO: what to set up before you launch your Shopify store in a new country.
+- [How to choose Shopify apps without slowing your store down](https://ecomdigitalstudio.com/blog/choosing-shopify-apps/): Every app adds code, cost and risk. Five questions to ask before you install a Shopify app, from a team that builds them.
+
+## Contact
+
+- Email: support@ecomdigitalstudio.com
+- Based in: Türkiye · Working worldwide

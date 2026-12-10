@@ -1,0 +1,16 @@
+{
+  "name": "Ecom Digital Studio",
+  "short_name": "Ecom Digital Studio",
+  "description": "Ecom Digital Studio builds Shopify apps and grows e-commerce brands with SEO, GEO (AI search), performance ads and global e-commerce consulting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2f4",
+  "theme_color": "#eef2f4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

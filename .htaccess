@@ -1,0 +1,9 @@
+# Static site on Apache (Plesk).
+ErrorDocument 404 /404.html
+
+# Long cache for hashed build assets; HTML stays fresh.
+<IfModule mod_headers.c>
+  <FilesMatch "^.*\.(js|css|woff2|webp|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
