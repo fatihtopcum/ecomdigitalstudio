@@ -1,0 +1,10 @@
+# Cloudflare Workers: the pages as static assets, and the contact and
+# newsletter endpoints as the Worker. Install the adapter first:
+#   pnpm add @astrojs/cloudflare
+# The build detects Cloudflare's CI, or set DEPLOY_TARGET=cloudflare.
+name = "astro-orbit"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist/client"
+not_found_handling = "404-page"

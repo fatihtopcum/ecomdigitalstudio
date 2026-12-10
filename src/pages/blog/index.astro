@@ -1,0 +1,425 @@
+---
+/**
+ * Blog index
+ * URL: /blog
+ *
+ * In the style of the other pages (Hans's choice): the shared cinema hero
+ * (site/CinemaHero.astro), then the posts as cards, four in a row on a
+ * wide screen as on the homepage, on the second ground, with the category
+ * filter and the search above them, and the sign-off.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import CinemaHero from '@/components/site/CinemaHero.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import Cta from '@/components/sections/Cta.astro';
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+const posts = (
+  await getCollection('blog', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true))
+)
+  .filter((post) => inSiteLanguage(post))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const postUrl = (id: string) => '/blog/' + postSlug(id);
+
+// The category filter: a button for each category that has posts, in a
+// fixed order, so an empty one never shows.
+const CATEGORY_ORDER = ['Shopify', 'SEO & GEO', 'Ads', 'Global'] as const;
+const categories = CATEGORY_ORDER.filter((category) =>
+  posts.some((post) => post.data.category === category)
+);
+const slug = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const latest = posts[0];
+const facts = [
+  { label: t.blog.posts, value: String(posts.length) },
+  categories.length ? { label: t.blog.categories, value: categories.join(', ') } : null,
+  latest ? { label: t.blog.latest, value: latest.data.title, href: postUrl(latest.id) } : null,
+  { label: t.blog.follow, value: t.blog.rssFeed, href: '/rss.xml' },
+].filter((fact) => fact !== null);
+import { pages } from '@/config/theme.config';
+import { t, upper } from '@/i18n';
+import { postSlug, inSiteLanguage } from '@/lib/posts';
+---
+
+<SiteLayout
+  title={t.blog.title}
+  description={pages.blog.description}
+  navOverMedia
+>
+  <CinemaHero
+    label={upper(t.hero.blog)}
+    title={t.blog.title}
+    description={pages.blog.blurb}
+    facts={facts}
+    factsLabel={t.hero.blogFacts}
+    icon="pen-line"
+  />
+
+  <section class="blog">
+    <div class="shell">
+      {/* The category filter on the left, the search on the right. The
+          search field is Pagefind's, hidden until the index is confirmed
+          present, so it never shows up broken in `astro dev`. */}
+      <div class="blog-tools" data-reveal>
+        {
+          categories.length > 0 && (
+            <div class="blog-cats" id="blog-cats" role="group" aria-label={t.blog.filter}>
+              <button type="button" class="blog-cat" data-cat="" aria-pressed="true">
+                {t.blog.all}
+              </button>
+              {categories.map((category) => (
+                <button type="button" class="blog-cat" data-cat={slug(category)} aria-pressed="false">
+                  {category}
+                </button>
+              ))}
+            </div>
+          )
+        }
+        <form class="blog-search" id="lab-search" role="search" action="/blog/" hidden>
+          <label class="sr-only" for="lab-search-input">{t.blog.searchLabel}</label>
+          <Icon name="lucide:search" class="blog-search__icon" aria-hidden="true" />
+          <input
+            id="lab-search-input"
+            class="blog-search__input"
+            type="search"
+            name="q"
+            autocomplete="off"
+            enterkeyhint="search"
+            placeholder={t.blog.searchLabel}
+          />
+          {/* Results already follow the typing; the button runs the same
+              search and, on a phone, puts the keyboard away. */}
+          <button class="blog-search__button" type="submit">{t.blog.search}</button>
+        </form>
+      </div>
+
+      <ul class="m-0 list-none p-0" id="lab-results" hidden data-untitled={t.blog.untitled} data-none={t.blog.noMatches}></ul>
+
+      {/* Four in a row on a wide screen, two on a tablet, one on a phone:
+          the homepage's blog cards. */}
+      <ul class="blog-grid" id="lab-list">
+        {
+          posts.map((post, i) => (
+            <li
+              data-reveal
+              data-reveal-delay={(i % 4) * 0.08}
+              data-cat={post.data.category ? slug(post.data.category) : ''}
+            >
+              <PostCard post={post} as="h2" compact />
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        posts.length === 0 && (
+          <p class="text-foreground-secondary py-10 text-[17px]">{t.blog.nothingYet}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <Cta />
+</SiteLayout>
+
+<script>
+  interface PagefindResult {
+    data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }>;
+  }
+
+  interface PagefindApi {
+    init: () => Promise<void>;
+    debouncedSearch: (query: string) => Promise<{ results: PagefindResult[] } | null>;
+  }
+
+  async function initLabSearch() {
+    const wrapper = document.getElementById('lab-search');
+    const input = document.getElementById('lab-search-input') as HTMLInputElement | null;
+    const results = document.getElementById('lab-results');
+    const list = document.getElementById('lab-list');
+
+    if (!wrapper || !input || !results || !list) return;
+
+    let pagefind: PagefindApi;
+
+    try {
+      // The path is held in a variable so Vite does not try to resolve it at
+      // build time — the index only exists in dist/ after `pagefind` runs.
+      const modulePath = '/pagefind/pagefind.js';
+      pagefind = (await import(/* @vite-ignore */ modulePath)) as PagefindApi;
+      await pagefind.init();
+    } catch {
+      // No index (dev server, or a build that skipped the pagefind step).
+      return;
+    }
+
+    wrapper.hidden = false;
+
+    // The button (or Enter): run the search now and put a phone's keyboard
+    // away, rather than reloading the page.
+    if (wrapper instanceof HTMLFormElement && !wrapper.dataset.ready) {
+      wrapper.dataset.ready = 'true';
+      wrapper.addEventListener('submit', (event) => {
+        event.preventDefault();
+        input.dispatchEvent(new Event('input'));
+        input.blur();
+      });
+    }
+
+    input.addEventListener('input', async () => {
+      const query = input.value.trim();
+
+      if (query === '') {
+        results.hidden = true;
+        results.innerHTML = '';
+        list.hidden = false;
+        return;
+      }
+
+      const search = await pagefind.debouncedSearch(query);
+      if (!search) return;
+
+      const found = await Promise.all(search.results.slice(0, 8).map((result) => result.data()));
+
+      list.hidden = true;
+      results.hidden = false;
+      results.innerHTML = found
+        .map(
+          (item) =>
+            '<li class="border-t border-border last:border-b">' +
+            '<a class="group block py-8" href="' +
+            item.url +
+            '">' +
+            '<h2 class="font-display [text-transform:var(--display-case)] m-0 text-[clamp(1.5rem,3.2vw,2.25rem)] leading-[1.1] font-semibold tracking-[var(--display-tracking)]">' +
+            (item.meta.title ?? results.dataset.untitled ?? '') +
+            '</h2>' +
+            '<p class="mt-3 mb-0 max-w-[620px] text-[16px] leading-[1.55] text-foreground-secondary">' +
+            item.excerpt +
+            '</p>' +
+            '</a></li>'
+        )
+        .join('');
+
+      if (found.length === 0) {
+        results.innerHTML =
+          '<li class="py-10 text-[17px] text-foreground-secondary">' + (results.dataset.none ?? '') + '</li>';
+      }
+    });
+  }
+
+  initLabSearch();
+  document.addEventListener('astro:after-swap', initLabSearch);
+
+  /* The category filter: shows the posts of one category, keeps the choice
+     in the address (?category=…) so it can be shared, and leaves search to
+     search: choosing a category clears the search field. */
+  function initCategories() {
+    const group = document.getElementById('blog-cats');
+    const list = document.getElementById('lab-list');
+    if (!group || !list || group.dataset.ready) return;
+    group.dataset.ready = 'true';
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('.blog-cat')];
+    const items = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];
+
+    const apply = (cat: string) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+      const shown = items.filter((li) => !cat || li.dataset.cat === cat);
+      for (const li of items) {
+        li.hidden = !shown.includes(li);
+        li.classList.remove('is-last');
+        // A filtered-in post has already been seen arriving; no second reveal.
+        if (!li.hidden) li.classList.add('is-in');
+      }
+      shown[shown.length - 1]?.classList.add('is-last');
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        const cat = b.dataset.cat ?? '';
+        const input = document.getElementById('lab-search-input') as HTMLInputElement | null;
+        if (input && input.value) {
+          input.value = '';
+          input.dispatchEvent(new Event('input'));
+        }
+        apply(cat);
+        const url = new URL(location.href);
+        if (cat) url.searchParams.set('category', cat);
+        else url.searchParams.delete('category');
+        history.replaceState(history.state, '', url);
+      });
+    }
+
+    const initial = new URL(location.href).searchParams.get('category') ?? '';
+    if (buttons.some((b) => b.dataset.cat === initial)) apply(initial);
+  }
+
+  initCategories();
+  document.addEventListener('astro:after-swap', initCategories);
+</script>
+
+<style>
+  /* The category filter: pills like the post tags; the chosen one filled
+     in the brand violet. */
+  .blog-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .blog-cat {
+    padding: 9px 18px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .blog-cat:hover {
+    border-color: var(--hero-accent, var(--orbit-600));
+    color: var(--hero-accent, var(--orbit-600));
+  }
+
+  .blog-cat[aria-pressed='true'] {
+    border-color: var(--hero-accent, var(--orbit-600));
+    background: var(--orbit-fill);
+    color: #fff;
+  }
+
+  .blog-cat:focus-visible {
+    outline: 2px solid var(--hero-accent, var(--orbit-600));
+    outline-offset: 3px;
+  }
+
+  /* The posts on the second ground: the zebra of the other pages. */
+  .blog {
+    padding-block: clamp(56px, 7vw, 96px) clamp(88px, 11vw, 140px);
+    background: var(--background-secondary);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(#lab-list > li[hidden]) {
+    display: none;
+  }
+
+  @media (max-width: 1179px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 800px) {
+    .blog-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Search hits, marked in the brand violet rather than the browser's
+     yellow. */
+  :global(#lab-results mark) {
+    background: color-mix(in srgb, var(--orbit-600) 14%, transparent);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .blog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+
+  .blog-search {
+    position: relative;
+    width: min(100%, 340px);
+  }
+
+  .blog-search[hidden] {
+    display: none;
+  }
+
+  .blog-search :global(.blog-search__icon) {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    color: var(--color-foreground-muted);
+    pointer-events: none;
+  }
+
+  .blog-search__input {
+    width: 100%;
+    padding: 12px 104px 12px 46px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 9999px;
+    background: var(--background-elevated, #fff);
+    color: var(--color-foreground);
+    font-size: 15px;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* The button sits inside the field's right end: a violet pill, white
+     label, like the site's solid buttons. */
+  .blog-search__button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    bottom: 5px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--orbit-fill);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .blog-search__button:hover {
+    background: var(--orbit-fill-hover);
+  }
+
+  .blog-search__button:focus-visible {
+    outline: 2px solid var(--hero-accent, var(--orbit-600));
+    outline-offset: 3px;
+  }
+
+  /* The browser's own clear cross would sit under the button. */
+  .blog-search__input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .blog-search__input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+
+  .blog-search__input:focus {
+    border-color: var(--hero-accent, var(--orbit-600));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--orbit-600) 15%, transparent);
+  }
+</style>

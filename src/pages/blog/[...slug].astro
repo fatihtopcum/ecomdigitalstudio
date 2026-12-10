@@ -1,0 +1,43 @@
+---
+import BlogLayout from '@/layouts/BlogLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { coverIcon, coverPath } from '@/lib/og';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (post) => {
+    return inSiteLanguage(post) && (import.meta.env.PROD ? post.data.draft !== true : true);
+  });
+
+  return posts.map((post) => ({
+    params: { slug: postSlug(post.id) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+// About 220 words a minute, from the Markdown source.
+const readingTime = Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+import { postSlug, inSiteLanguage } from '@/lib/posts';
+---
+
+<BlogLayout
+  title={post.data.title}
+  description={post.data.description}
+  publishedAt={post.data.publishedAt}
+  updatedAt={post.data.updatedAt}
+  author={post.data.author}
+  category={post.data.category}
+  image={post.data.image}
+  imageAlt={post.data.imageAlt}
+  heroImage={post.data.heroImage}
+  heroImageAlt={post.data.heroImageAlt}
+  cover={coverPath(postSlug(post.id))}
+  tags={post.data.tags}
+  slug={post.id}
+  headings={post.data.toc ? headings : []}
+  readingTime={readingTime}
+  icon={coverIcon(post.data.icon, post.data.tags)}
+>
+  <Content />
+</BlogLayout>

@@ -1,0 +1,66 @@
+name: Deploy (Plesk FTP)
+
+# Every push to main builds the site and uploads it to the Plesk Node.js app.
+# Can also be run by hand: Actions > "Deploy (Plesk FTP)" > Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: plesk-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Checks
+        run: |
+          pnpm lint
+          pnpm check
+          pnpm test --run
+
+      - name: Build
+        env:
+          SITE_URL: https://ecomdigitalstudio.com
+          PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
+          PUBLIC_GTM_ID: ${{ secrets.PUBLIC_GTM_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+        run: pnpm build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Remembers which files are already on the server, so a deploy only
+      # uploads what changed.
+      - name: Restore upload state
+        uses: actions/cache@v4
+        with:
+          path: .ftp-upload-progress.txt
+          key: ftp-progress-${{ github.run_id }}
+          restore-keys: ftp-progress-
+
+      - name: Upload over FTP and restart the app
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: python scripts/ftp-deploy.py
