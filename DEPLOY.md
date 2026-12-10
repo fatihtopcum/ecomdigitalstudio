@@ -1,5 +1,28 @@
 # Yayınlama: GitHub → Plesk (otomatik)
 
+İki yol var. **Önerilen: A (Plesk Git).** B, Plesk Git kullanılamazsa yedek yoldur.
+
+## A. Plesk Git ile dağıtım (önerilen)
+
+Plesk → ecomdigitalstudio.com → **Node.js → Bir Node.js uygulaması dağıtın**:
+
+1. **Kaynak:** Git deposu
+   - Depo URL'si: `git@github.com:fatihtopcum/ecomdigitalstudio.git`
+   - Şube: `main`, Uygulama kökü: `/httpdocs`
+   - Plesk'in gösterdiği SSH public key'i GitHub → depo → **Settings → Deploy keys**'e
+     ekle (yazma izni kapalı).
+2. **Hazırlık:** paket yöneticisi `npm`, kurulum `npm install`, build `npm run build`.
+3. **Yapılandırma:** Node 22.x (22.23.4+) veya 24.x, başlangıç dosyası `dist/server/entry.mjs`,
+   belge kökü `/httpdocs/dist/client`, ortam değişkenleri aşağıdaki tablodan.
+4. **Otomatik deploy:** Plesk'in Git ayarlarındaki **webhook URL**'sini GitHub → depo →
+   **Settings → Webhooks** bölümüne ekle (Content type: `application/json`, sadece push).
+   Böylece her push'ta Plesk kodu çeker, kurar, derler ve uygulamayı yeniden başlatır.
+
+Bu yolda GitHub Actions yalnızca kontrol + build yapar (FTP secret'ları girilmediği için
+yükleme adımı atlanır).
+
+## B. GitHub Actions + FTP (yedek yol)
+
 `main` dalına her push'ta GitHub Actions siteyi derler, kontrolleri çalıştırır ve FTP ile
 Plesk'teki Node.js uygulamasına yükler. Son olarak `tmp/restart.txt` dosyasını günceller;
 Plesk (Passenger) bunu görünce uygulamayı yeniden başlatır.

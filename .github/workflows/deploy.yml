@@ -1,7 +1,8 @@
-name: Deploy (Plesk FTP)
+name: Build & Deploy
 
-# Every push to main builds the site and uploads it to the Plesk Node.js app.
-# Can also be run by hand: Actions > "Deploy (Plesk FTP)" > Run workflow.
+# Every push to main runs the checks and the build. The FTP upload to Plesk
+# runs only when the FTP_HOST secret is set; when Plesk pulls the repository
+# itself (Plesk Git deployment), leave the FTP secrets out and this is CI only.
 on:
   push:
     branches: [main]
@@ -15,6 +16,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      FTP_ENABLED: ${{ secrets.FTP_HOST != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,12 +47,14 @@ jobs:
         run: pnpm build
 
       - uses: actions/setup-python@v5
+        if: env.FTP_ENABLED == 'true'
         with:
           python-version: '3.12'
 
       # Remembers which files are already on the server, so a deploy only
       # uploads what changed.
       - name: Restore upload state
+        if: env.FTP_ENABLED == 'true'
         uses: actions/cache@v4
         with:
           path: .ftp-upload-progress.txt
@@ -57,6 +62,7 @@ jobs:
           restore-keys: ftp-progress-
 
       - name: Upload over FTP and restart the app
+        if: env.FTP_ENABLED == 'true'
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
