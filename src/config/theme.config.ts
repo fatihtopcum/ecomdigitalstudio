@@ -153,7 +153,9 @@ export const signOff = {
 
 /** The signup under every post. `show: false` removes it. */
 export const newsletter = {
-  show: true,
+  // Off: the site is static (no server to keep a list). Turn on again
+  // together with a mailing service's signup form.
+  show: false,
   title: 'E-commerce insights by email',
   text: 'Get an email when we publish a new note on Shopify, SEO, GEO or global e-commerce.',
 };

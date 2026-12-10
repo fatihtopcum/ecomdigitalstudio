@@ -21,7 +21,6 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/pagefind.mjs",
     "preview": "astro preview",
-    "start": "node ./dist/server/entry.mjs",
     "check": "astro check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -59,7 +58,6 @@
     "lucide": "^1.81.0",
     "lucide-react": "^1.81.0",
     "motion": "^13.2.0",
-    "nodemailer": "10.6.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "satori": "^0.63.2",
@@ -80,7 +78,6 @@
     "@playwright/test": "^1.49.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.10.0",
-    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.170.0",
@@ -109,6 +106,5 @@
   "overrides": {
     "fflate@0.7.3": "0.7.5",
     "path-to-regexp@6.1.0": "6.3.0"
-  },
-  "main": "dist/server/entry.mjs"
+  }
 }

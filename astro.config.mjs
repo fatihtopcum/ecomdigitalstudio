@@ -5,11 +5,7 @@ import react from '@astrojs/react';
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync } from 'node:fs';
-import { resolveDeployTarget } from './integrations/deploy-target.mjs';
 
-// The host: Vercel, Netlify or Cloudflare when the build runs there, a Node
-// server otherwise; DEPLOY_TARGET overrides it (integrations/deploy-target.mjs).
-const target = await resolveDeployTarget();
 
 // Projects still on a placeholder (no picture of their own yet) stay out of
 // the sitemap, and their pages carry noindex ([...slug].astro), so search
@@ -30,10 +26,9 @@ export default defineConfig({
     '/work/[...slug]': '/projects/[...slug]',
   },
 
-  // Static by default; only /api/contact and /api/newsletter opt out
-  // (prerender = false). The adapter turns them into a function on the host
-  // and leaves the rest as files.
-  adapter: target.adapter,
+  // Fully static: every page is an HTML file in dist/. The contact form
+  // posts to public/contact.php, which the web server (Plesk, PHP) runs.
+  output: 'static',
 
   // Every page's CSS goes into the page itself (about 33 KiB, compressed far
   // smaller). Five separate stylesheets were blocking the first paint for
@@ -46,44 +41,12 @@ export default defineConfig({
   env: {
     schema: {
       SITE_URL: envField.string({ context: 'server', access: 'public', optional: true }),
-      // Outgoing mail (contact form, newsletter confirmation) goes over SMTP
-      // (src/lib/mailer.ts). Without SMTP_HOST, dev logs the message and
-      // accepts it; production refuses it.
-      SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
-      SMTP_PORT: envField.number({ context: 'server', access: 'secret', optional: true, default: 587 }),
-      // true = implicit TLS (port 465). Unset: true only for port 465.
-      SMTP_SECURE: envField.boolean({ context: 'server', access: 'secret', optional: true }),
-      SMTP_USER: envField.string({ context: 'server', access: 'secret', optional: true }),
-      SMTP_PASS: envField.string({ context: 'server', access: 'secret', optional: true }),
-      CONTACT_TO: envField.string({
-        context: 'server',
-        access: 'public',
-        optional: true,
-        default: 'support@ecomdigitalstudio.com',
-      }),
-      // The sender: an address the SMTP account may send as.
-      CONTACT_FROM: envField.string({
-        context: 'server',
-        access: 'public',
-        optional: true,
-        default: 'Ecom Digital Studio <support@ecomdigitalstudio.com>',
-      }),
       PUBLIC_GA_MEASUREMENT_ID: envField.string({
         context: 'client',
         access: 'public',
         optional: true,
       }),
       PUBLIC_GTM_ID: envField.string({ context: 'client', access: 'public', optional: true }),
-      CONTACT_FORM_ENDPOINT: envField.string({
-        context: 'server',
-        access: 'secret',
-        optional: true,
-      }),
-      // The newsletter's confirmation links are signed with this secret (any
-      // long random string). Confirmed addresses are appended to
-      // NEWSLETTER_FILE (default data/subscribers.csv).
-      NEWSLETTER_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
-      NEWSLETTER_FILE: envField.string({ context: 'server', access: 'secret', optional: true }),
       GOOGLE_SITE_VERIFICATION: envField.string({
         context: 'server',
         access: 'public',

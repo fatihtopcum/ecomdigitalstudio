@@ -13,7 +13,7 @@ The site of Ecom Digital Studio: Shopify apps, SEO & GEO, performance ads and gl
 | Blog posts | `src/content/blog/en/` |
 | Cover pictures for apps/projects | `node scripts/make-covers.mjs` (edit the list at the top) |
 
-Mail: the contact form and newsletter send over **SMTP** (nodemailer, `src/lib/mailer.ts`), not Resend as the original README below says. Settings: `.env.example`, setup: `DEPLOY.md`.
+Fully static site (no Node server). The contact form posts to `public/contact.php` (PHP mail on Plesk); the newsletter is off. Deploy: `DEPLOY.md`.
 
 Commands (pnpm via npx if it isn't installed): `npx pnpm@10.28.2 install`, `npx pnpm@10.28.2 dev`, `npx pnpm@10.28.2 build`.
 
