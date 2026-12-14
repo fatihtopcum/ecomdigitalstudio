@@ -1,0 +1,167 @@
+---
+/**
+ * SquareRight terms of service
+ * URL: /squareright/terms
+ *
+ * The terms for merchants who install the SquareRight Shopify app. Party:
+ * Ecom Digital Studio (Fatih Topçu, sole proprietorship, Ankara); Turkish
+ * law, Ankara courts. If a company is founded, the party changes here and in
+ * /squareright/privacy. Prices are not fixed yet, so the text points to the
+ * App Store listing; billing always runs through Shopify.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import SectionHead from '@/components/sections/SectionHead.astro';
+import SquareRightMark from '@/components/site/SquareRightMark.astro';
+import siteConfig from '@/config/site.config';
+import { t, formatDate } from '@/i18n';
+
+const updated = new Date('2026-12-14');
+const mail = `mailto:${siteConfig.email}`;
+const title = 'SquareRight Terms of Service';
+---
+
+<SiteLayout
+  title={title}
+  description="The terms for using the SquareRight square-metre and box calculator app for Shopify."
+>
+  <header class="shell pt-[180px] max-[800px]:pt-[130px]">
+    <SquareRightMark class="mb-8" />
+    <SectionHead
+      as="h1"
+      title={title}
+      blurb="The agreement between you, the merchant, and us when you install SquareRight on your Shopify store."
+    />
+  </header>
+
+  <section class="shell mt-16 max-[800px]:mt-10">
+    <div class="prose prose-lg max-w-[68ch] dark:prose-invert" data-reveal-content>
+      <p class="label-mono text-foreground-muted">{t.privacy.updated(formatDate(updated))}</p>
+
+      <h2>1. Who we are</h2>
+      <p>
+        SquareRight ("the App") is provided by {siteConfig.name} ({siteConfig.author}, sole
+        proprietorship, Ankara, Türkiye), "we" or "us". These terms apply to the merchant who
+        installs the App ("you"). By installing or using the App you accept them. If you do not
+        accept them, do not install the App.
+      </p>
+
+      <h2>2. What the App does</h2>
+      <p>
+        The App adds a square-metre and box calculator to your product pages. Shoppers enter an
+        area; the App adds the waste allowance you set, rounds up to whole boxes, shows the
+        quantity and price, and adds that quantity to the cart. You set the coverage per box, the
+        unit of sale, the waste percentage and the minimum order for each product.
+      </p>
+
+      <h2>3. Your account and Shopify</h2>
+      <p>
+        You need an active Shopify store to use the App. Your use of Shopify is governed by
+        Shopify's own terms; we are not responsible for Shopify's services, outages or changes.
+      </p>
+
+      <h2>4. Plans, fees and billing</h2>
+      <ul>
+        <li>
+          The App's plans and prices are shown on its Shopify App Store listing. A plan may
+          include a free trial.
+        </li>
+        <li>
+          All charges are billed through Shopify, on your Shopify invoice, in the currency
+          Shopify uses for your store. We never ask for your card details.
+        </li>
+        <li>
+          Paid plans renew every billing cycle until you uninstall the App or change plan.
+          Uninstalling ends the subscription; charges already made are not refunded, except where
+          the law or Shopify's billing rules require it.
+        </li>
+        <li>
+          We may change prices. We tell you at least 30 days in advance, and Shopify asks you to
+          approve any increase before it applies.
+        </li>
+      </ul>
+
+      <h2>5. Your responsibilities</h2>
+      <p>
+        You are responsible for the settings you enter (coverage per box, waste, minimum order,
+        prices) and for checking that the quantities and prices shown in your store are correct.
+        The App calculates from your settings; it cannot know if a product's real coverage
+        differs from what you entered. You are also responsible for your store's own terms,
+        returns and customer service.
+      </p>
+      <p>You agree not to:</p>
+      <ul>
+        <li>use the App for anything unlawful or against Shopify's policies;</li>
+        <li>copy, resell, reverse-engineer or try to break the App or its security;</li>
+        <li>put an unreasonable load on the App's servers.</li>
+      </ul>
+
+      <h2>6. Data and privacy</h2>
+      <p>
+        How the App handles data is described in the{' '}
+        <a href="/squareright/privacy">SquareRight Privacy Policy</a>, which is part of these
+        terms. In short: the App works with your products, does not read orders or customers,
+        and deletes your store's data within 30 days after you uninstall it.
+      </p>
+
+      <h2>7. Intellectual property</h2>
+      <p>
+        The App, its code and its design belong to us. While your plan is active you have a
+        non-exclusive, non-transferable right to use it in your store. Your products, settings
+        and store content remain yours.
+      </p>
+
+      <h2>8. Availability and support</h2>
+      <p>
+        We work to keep the App running and to fix problems quickly, but we do not promise it will
+        always be available or free of errors. We may update the App, change or remove features,
+        and pause it for maintenance. For help, email <a href={mail}>{siteConfig.email}</a>; we
+        usually answer within two business days.
+      </p>
+
+      <h2>9. Disclaimer</h2>
+      <p>
+        The App is provided "as is". Calculations depend on the settings you enter and are
+        rounded to whole boxes; we do not guarantee that a shopper's order will cover their exact
+        area, or that it suits every product or installation.
+      </p>
+
+      <h2>10. Limitation of liability</h2>
+      <p>
+        To the extent the law allows, we are not liable for indirect or consequential losses,
+        such as lost profit, lost sales or lost data, arising from the use of the App. Our total
+        liability for any claim is limited to the fees you paid for the App in the 12 months
+        before the claim. Nothing in these terms limits liability that cannot be limited by law.
+      </p>
+
+      <h2>11. Ending the agreement</h2>
+      <p>
+        You can stop at any time by uninstalling the App from your Shopify admin. We may suspend
+        or end your access if you break these terms, or stop offering the App with at least 30
+        days' notice. When the agreement ends, the App stops working in your store and we delete
+        your data as described in the Privacy Policy.
+      </p>
+
+      <h2>12. Changes to these terms</h2>
+      <p>
+        We may update these terms. We change the date at the top, and for important changes we
+        email the store owner at least 30 days before they apply. Continuing to use the App after
+        that means you accept the new terms.
+      </p>
+
+      <h2>13. Law and disputes</h2>
+      <p>
+        These terms are governed by the laws of the Republic of Türkiye. The courts and
+        enforcement offices of Ankara have jurisdiction over any dispute. This does not take away
+        any protection the mandatory law of your own country gives you.
+      </p>
+
+      <h2>14. Contact</h2>
+      <p>
+        {siteConfig.name}, {siteConfig.author}, Ankara, Türkiye ·{' '}
+        <a href={mail}>{siteConfig.email}</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="pb-[120px] max-[800px]:pb-[80px]"></div>
+</SiteLayout>

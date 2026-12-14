@@ -1,0 +1,170 @@
+---
+/**
+ * SquareRight privacy policy
+ * URL: /squareright/privacy
+ *
+ * The privacy policy for the SquareRight Shopify app (the URL given in the
+ * app's Partner Dashboard listing). It describes what the app does, as
+ * designed on 2026-12-14:
+ *
+ *   scopes      read_products, write_products, read_themes (metaobjects if needed)
+ *   stored      per shop in the app's database: shop domain, owner email,
+ *               access token, app settings; per product in metafields
+ *   not read    orders, customers
+ *   cart        area and waste values go into line-item properties, never
+ *               to the app's server
+ *   third party hosting/database provider only (not yet chosen)
+ *   deletion    on uninstall and shop/redact, within 30 days incl. backups
+ *
+ * Keep it in step with the app: if a scope, a provider or error tracking is
+ * added, this page changes too, and so does `updated`.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import SectionHead from '@/components/sections/SectionHead.astro';
+import SquareRightMark from '@/components/site/SquareRightMark.astro';
+import siteConfig from '@/config/site.config';
+import { t, formatDate } from '@/i18n';
+
+const updated = new Date('2026-12-14');
+const mail = `mailto:${siteConfig.email}`;
+const title = 'SquareRight Privacy Policy';
+---
+
+<SiteLayout
+  title={title}
+  description="How the SquareRight Shopify app collects, uses, stores and deletes data."
+>
+  <header class="shell pt-[180px] max-[800px]:pt-[130px]">
+    <SquareRightMark class="mb-8" />
+    <SectionHead
+      as="h1"
+      title={title}
+      blurb="What the SquareRight app for Shopify does with your store's data, and with your customers' data."
+    />
+  </header>
+
+  <section class="shell mt-16 max-[800px]:mt-10">
+    <div class="prose prose-lg max-w-[68ch] dark:prose-invert" data-reveal-content>
+      <p class="label-mono text-foreground-muted">{t.privacy.updated(formatDate(updated))}</p>
+
+      <p>
+        SquareRight ("the App") adds a square-metre and box calculator to the product pages of
+        Shopify stores that sell tiles, flooring and similar products. A shopper enters the area
+        to cover; the App adds the waste allowance, rounds up to whole boxes, shows how many boxes
+        to buy and the price, and adds the right quantity to the cart.
+      </p>
+      <p>
+        This policy explains what data the App collects when a merchant ("you") installs it, how
+        it is used, where it is stored and how it is deleted. It applies only to the App, not to
+        your store or to Shopify itself.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        The App is provided by {siteConfig.name} ({siteConfig.author}, sole proprietorship,
+        Ankara, Türkiye), the data controller for the data described here.
+      </p>
+      <p>Contact: <a href={mail}>{siteConfig.email}</a></p>
+
+      <h2>Data we collect from your store</h2>
+      <p>When you install the App, Shopify gives us:</p>
+      <ul>
+        <li>your store's address (myshopify.com domain) and name;</li>
+        <li>the store owner's email address, to contact you about the App;</li>
+        <li>an access token that lets the App work with your store.</li>
+      </ul>
+      <p>
+        The App asks Shopify for access to products (read and write) and themes (read). It may
+        also use metaobjects to store its settings. It does <strong>not</strong> request access to
+        orders or customers, and it does not read them.
+      </p>
+      <p>
+        The App reads your products and variants and saves the calculator settings for each
+        (coverage per box, unit of sale, waste percentage, minimum order) as metafields on those
+        products and variants, inside your Shopify store.
+      </p>
+
+      <h2>Data about your customers</h2>
+      <p>
+        When a shopper uses the calculator, the area and waste values they enter are added to the
+        cart line as line-item properties, so you can see them on the order. These values go
+        directly to Shopify's cart; they are <strong>not</strong> sent to or stored on our
+        servers. The App does not collect shoppers' names, email addresses, addresses or payment
+        details, and it sets no tracking cookies on your storefront.
+      </p>
+
+      <h2>How we use the data</h2>
+      <ul>
+        <li>to provide the App: show the calculator and keep your settings;</li>
+        <li>to bill you through Shopify for a paid plan;</li>
+        <li>to answer support requests and tell you about important changes to the App.</li>
+      </ul>
+      <p>
+        We do not sell data, use it for advertising or share it with data brokers. The App uses
+        no artificial-intelligence, analytics or advertising services.
+      </p>
+
+      <h2>Where the data is stored</h2>
+      <p>
+        Your product settings stay in your Shopify store (metafields). The App keeps one record
+        per store (domain, owner email, access token and App settings) in its own database, run
+        by our hosting and database provider. That provider processes the data only on our behalf
+        and under our instructions. Data may be processed outside your country; where the law
+        requires it, we use appropriate safeguards such as standard contractual clauses.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>We share data only with:</p>
+      <ul>
+        <li>Shopify, which runs your store and the App's billing;</li>
+        <li>our hosting and database provider, as described above;</li>
+        <li>authorities, when the law requires us to.</li>
+      </ul>
+
+      <h2>How long we keep it, and deletion</h2>
+      <p>
+        We keep your store's record while the App is installed. When you uninstall it, the App
+        stops working with your store, and we delete your store's data within 30 days, backups
+        included. Metafields the App saved on your products stay in your store until you remove
+        them.
+      </p>
+      <p>
+        The App handles Shopify's mandatory privacy webhooks: <code>shop/redact</code> (delete a
+        store's data), <code>customers/redact</code> and <code>customers/data_request</code>.
+        Because the App stores no customer data on its servers, a customer request has no data
+        for us to return or delete; we confirm that to you if you ask.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        Data is sent over encrypted connections (HTTPS). Access tokens are kept in the database
+        and are only used to work with your store. Only we have access to the database.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on where you live (for example under the GDPR in the EU or KVKK in Türkiye),
+        you can ask to see, correct, export or delete the personal data we hold about you, and
+        object to how we use it. Email <a href={mail}>{siteConfig.email}</a>; we answer within
+        30 days. You can also complain to your data protection authority; in Türkiye that is the
+        Personal Data Protection Authority (KVKK).
+      </p>
+      <p>
+        Your customers who want to use these rights about data in your store should contact you,
+        as the store owner; Shopify passes their requests to us through the webhooks above.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If the App starts using new data or a new service, we update this page and the date at
+        the top. For important changes we email the store owner.
+      </p>
+
+      <p>
+        See also the <a href="/squareright/terms">SquareRight Terms of Service</a>.
+      </p>
+    </div>
+  </section>
+
+  <div class="pb-[120px] max-[800px]:pb-[80px]"></div>
+</SiteLayout>

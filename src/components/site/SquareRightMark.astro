@@ -1,0 +1,35 @@
+---
+/**
+ * SquareRightMark
+ *
+ * The SquareRight app's icon (an L of five tiles, the corner one orange),
+ * redrawn as SVG from the app's 1200×1200 icon. Its colours are the app's
+ * own brand, not the site's, so they are fixed here on purpose. The dark
+ * tile keeps it the same in light and dark mode.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 72, class: className } = Astro.props;
+const tiles = [
+  [200, 200],
+  [200, 480],
+  [480, 760],
+  [760, 760],
+];
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 1200 1200"
+  role="img"
+  aria-label="SquareRight logo"
+>
+  <rect width="1200" height="1200" rx="220" fill="#0e0e0e"></rect>
+  {tiles.map(([x, y]) => <rect x={x} y={y} width="240" height="240" fill="#f4f1ea" />)}
+  <rect x="200" y="760" width="240" height="240" fill="#ff6b2c"></rect>
+</svg>
