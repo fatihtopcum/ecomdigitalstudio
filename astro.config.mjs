@@ -24,6 +24,8 @@ export default defineConfig({
     '/studio': '/about',
     '/work': '/projects',
     '/work/[...slug]': '/projects/[...slug]',
+    // App 01 got its name.
+    '/projects/shopify-app-1': '/projects/squareright',
   },
 
   // Fully static: every page is an HTML file in dist/. The contact form

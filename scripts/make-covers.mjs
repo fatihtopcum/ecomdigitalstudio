@@ -1,13 +1,15 @@
 // Generates the brand cover pictures for the work collection (apps and
 // projects) until real screenshots exist. Run: node scripts/make-covers.mjs
 // Each entry gets src/assets/work/<slug>/{laptop-card,laptop-hero,laptop-hero-mobile}.webp
+// Only some: node scripts/make-covers.mjs squareright
 import sharp from 'sharp';
 import { mkdirSync, readFileSync } from 'node:fs';
 
 const lucide = JSON.parse(readFileSync('node_modules/@iconify-json/lucide/icons.json', 'utf8'));
 
 const covers = [
-  { slug: 'shopify-app-1', icon: 'shopping-cart', hue: '#10b981', word: 'APP 01' },
+  // SquareRight's own logo (an L of five tiles) in its own orange.
+  { slug: 'squareright', mark: 'squareright', hue: '#ff6b2c', word: 'm²' },
   { slug: 'shopify-app-2', icon: 'truck', hue: '#14b8a6', word: 'APP 02' },
   { slug: 'shopify-app-3', icon: 'receipt', hue: '#22c55e', word: 'APP 03' },
   { slug: 'shopify-app-4', icon: 'bot', hue: '#06b6d4', word: 'APP 04' },
@@ -21,8 +23,14 @@ const sizes = {
   'laptop-hero-mobile': [1200, 940],
 };
 
-function svg({ icon, hue, word }, w, h) {
-  const body = lucide.icons[icon].body.replaceAll('currentColor', hue);
+// SquareRight's L of tiles, in a 24×24 box like the Lucide icons.
+const squareRight = (hue) =>
+  [[2, 2], [2, 9], [9, 16], [16, 16]]
+    .map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="6" fill="#f4f1ea"/>`)
+    .join('') + `<rect x="2" y="16" width="6" height="6" fill="${hue}"/>`;
+
+function svg({ icon, mark, hue, word }, w, h) {
+  const body = mark === 'squareright' ? squareRight(hue) : lucide.icons[icon].body.replaceAll('currentColor', hue);
   const s = Math.min(w, h);
   const iconSize = s * 0.42;
   const cx = w * 0.68;
@@ -55,7 +63,8 @@ function svg({ icon, hue, word }, w, h) {
 </svg>`;
 }
 
-for (const c of covers) {
+const only = process.argv.slice(2);
+for (const c of covers.filter((c) => !only.length || only.includes(c.slug))) {
   const dir = `src/assets/work/${c.slug}`;
   mkdirSync(dir, { recursive: true });
   for (const [name, [w, h]] of Object.entries(sizes)) {
