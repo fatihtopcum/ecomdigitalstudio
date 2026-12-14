@@ -12,7 +12,7 @@
 
 ## Projects
 
-- [Shopify App 01](https://ecomdigitalstudio.com/projects/shopify-app-1/): One of our Shopify apps. The name, features and App Store link are coming soon.
+- [SquareRight](https://ecomdigitalstudio.com/projects/squareright/): A square-metre and box calculator for tile and flooring stores: shoppers enter their area, SquareRight adds the waste, rounds up to whole boxes and puts the right quantity in the cart.
 - [Shopify App 02](https://ecomdigitalstudio.com/projects/shopify-app-2/): One of our Shopify apps. The name, features and App Store link are coming soon.
 - [Shopify App 03](https://ecomdigitalstudio.com/projects/shopify-app-3/): One of our Shopify apps. The name, features and App Store link are coming soon.
 - [Shopify App 04](https://ecomdigitalstudio.com/projects/shopify-app-4/): One of our Shopify apps. The name, features and App Store link are coming soon.
